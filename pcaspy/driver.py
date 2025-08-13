@@ -477,6 +477,12 @@ class PVInfo(object):
         return alarm, severity
 
     def _checkEnumAlarm(self, value):
+        if isinstance(value, Iterable):
+            for v in value:
+                if not (0 <= v < len(self.states)):
+                    return Alarm.STATE_ALARM, Severity.MAJOR_ALARM
+            return Alarm.NO_ALARM, Severity.NO_ALARM
+
         if 0 <= value < len(self.states):
             severity = self.states[value]
             if severity == Severity.NO_ALARM:
